@@ -2,6 +2,7 @@ package kh.edu.istad.restapi.controller;
 
 import kh.edu.istad.restapi.dto.CreateUserRequest;
 import kh.edu.istad.restapi.dto.UserResponse;
+import kh.edu.istad.restapi.dto.UserUpdateRequest;
 import kh.edu.istad.restapi.model.User;
 import kh.edu.istad.restapi.service.UserService;
 import lombok.RequiredArgsConstructor;
@@ -28,6 +29,15 @@ public class UserController {
 
 
     private final UserService userService;
+
+    @PutMapping("/{id}")
+    public UserResponse updateById(
+            @PathVariable UUID id,
+            @RequestBody UserUpdateRequest userUpdateRequest
+    ){
+        return userService.updateById(id, userUpdateRequest);
+    }
+
     @GetMapping()
     public List<UserResponse> getAll(){
         return userService.getAll();

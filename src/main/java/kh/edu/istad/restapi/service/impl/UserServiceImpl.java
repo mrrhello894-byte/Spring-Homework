@@ -2,6 +2,7 @@ package kh.edu.istad.restapi.service.impl;
 
 import kh.edu.istad.restapi.dto.CreateUserRequest;
 import kh.edu.istad.restapi.dto.UserResponse;
+import kh.edu.istad.restapi.dto.UserUpdateRequest;
 import kh.edu.istad.restapi.mapper.UserMapper;
 import kh.edu.istad.restapi.model.User;
 import kh.edu.istad.restapi.repository.UserRepository;
@@ -11,7 +12,10 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.HttpStatusCode;
 import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
 import java.util.UUID;
@@ -23,6 +27,25 @@ public class UserServiceImpl implements UserService {
 
     private final UserRepository userRepository;
     private final UserMapper userMapper;
+
+    @Override
+    public void deleteById(UUID id){
+        User deleteUser = userRepository.findById(id).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "User not found"));
+        userRepository.delete(deleteUser);
+    }
+
+
+    @Override
+    public UserResponse updateById(UUID id , UserUpdateRequest userUpdateRequest) {
+        User updateUser = userRepository.findById(id).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "User not found"));
+        updateUser.setName(userUpdateRequest.name());
+        updateUser.setIsActive(userUpdateRequest.isActive());
+        User updatedUser = userRepository.save(updateUser);
+
+
+        return userMapper.mapUserToUserResponse(updatedUser);
+
+    }
 
     @Override
     public Page<UserResponse> getAllWithPaging(int pageNumber, int pageSize) {
@@ -55,8 +78,4 @@ public class UserServiceImpl implements UserService {
         return null;
     }
 
-
-    public void deleteById(UUID id) {
-        userRepository.deleteById(id);
-    }
 }
