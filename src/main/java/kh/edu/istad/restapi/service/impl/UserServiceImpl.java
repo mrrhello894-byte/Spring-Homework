@@ -1,6 +1,7 @@
 package kh.edu.istad.restapi.service.impl;
 
 import kh.edu.istad.restapi.dto.CreateUserRequest;
+import kh.edu.istad.restapi.dto.UserCreateRequest;
 import kh.edu.istad.restapi.dto.UserResponse;
 import kh.edu.istad.restapi.mapper.UserMapper;
 import kh.edu.istad.restapi.model.User;
@@ -23,6 +24,15 @@ public class UserServiceImpl implements UserService {
 
     private final UserRepository userRepository;
     private final UserMapper userMapper;
+
+    @Override
+    public UserResponse create(UserCreateRequest userCreateRequest){
+        User user = userMapper.mapUserCreateRequestToUser(userCreateRequest);
+        user.setIsActive(true);
+        userRepository.save(user);
+        User savedUser = userRepository.save(user);
+        return userMapper.mapUserToUserResponse(savedUser);
+    }
 
     @Override
     public Page<UserResponse> getAllWithPaging(int pageNumber, int pageSize) {

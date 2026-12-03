@@ -1,6 +1,7 @@
 package kh.edu.istad.restapi.controller;
 
 import kh.edu.istad.restapi.dto.CreateUserRequest;
+import kh.edu.istad.restapi.dto.UserCreateRequest;
 import kh.edu.istad.restapi.dto.UserResponse;
 import kh.edu.istad.restapi.model.User;
 import kh.edu.istad.restapi.service.UserService;
@@ -17,6 +18,8 @@ import java.util.UUID;
 @RequiredArgsConstructor
 public class UserController {
 
+    private final UserService userService;
+
     @GetMapping("/paging")
     public Page<UserResponse> getAllWithPaging(
             @RequestParam(required = false, defaultValue = "0") int pageNumber,
@@ -27,7 +30,6 @@ public class UserController {
 
 
 
-    private final UserService userService;
     @GetMapping()
     public List<UserResponse> getAll(){
         return userService.getAll();
