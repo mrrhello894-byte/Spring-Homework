@@ -4,6 +4,7 @@ import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnBean;
 
 import java.util.List;
 
@@ -11,15 +12,14 @@ import java.util.List;
 @Setter
 @NoArgsConstructor
 @Entity
-@Table(name = "m2_categories")
+@Table(name =
+        "m2_categories")
 public class Category {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
-
-    @Column(length = 50, nullable = false)
+    @Column(length = 30, nullable = false)
     private String name;
-    
     @Column(nullable = false)
     private String icon;
 

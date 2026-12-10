@@ -16,22 +16,18 @@ public class Product {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
-    @Column(nullable = false, length = 100)
+    @Column(length = 100, nullable = false)
     private String name;
-    @Column(columnDefinition = "TEXT")
+    @Column(columnDefinition = "TEXT") // or can use leng = qty what you want if don't want can use TEXT
     private String description;
     @Column(nullable = false)
     private BigDecimal price;
     @Column(nullable = false)
     private Integer quantity;
     @Column(nullable = false)
-    private Boolean isActive;
-
-
-//    (one)each product have one category
+    private Boolean isAvailable;
     @ManyToOne
     private Category category;
-
 
 
 }
